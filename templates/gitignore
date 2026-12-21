@@ -1,0 +1,12 @@
+# Local copies of the source material. It can be very large, and videos exceed GitHub's size limit.
+source/raw/
+
+# The agents' working reports may name private people. Only the correction counts are tracked.
+kb/_reports/*
+!kb/_reports/verify-counts.txt
+
+# Working files. In bank mode, work/RULES.md and work/banks/ are the result and are tracked.
+work/briefs/
+work/extract/
+work/banks/exclusions.jsonl
+.DS_Store

@@ -1,0 +1,54 @@
+<!-- Fill in every {{PLACEHOLDER}}, delete lines that don't apply, and delete this comment.
+     JOB_TABLE: one row per job, e.g. | Plan a bake | [kb/topics/timing.md](kb/topics/timing.md) | -->
+# CLAUDE.md
+
+A Markdown knowledge base about **{{NAME}}**, by {{OWNER}}. It covers {{SCOPE}}, and exists so its owner can {{PURPOSE}} without going through the material again.
+
+## Go to the source before you answer
+
+Help written from memory of the material, or from the topic pages alone, comes out generic. For any job that uses this knowledge base:
+
+1. Open the topic page for the job and note which lessons it cites.
+2. Search the raw sources for the situation itself: `python3 tools/find.py "<term>" "<term>"`. Try the words the speaker would say aloud.
+3. Read the transcript around the best one to three hits, not only the notes. Look for the speaker's own example and reasons.
+4. Build on that example. Say which lesson and timestamp each point rests on.
+
+| Job | Start at |
+|---|---|
+{{JOB_TABLE}}
+
+## Layout
+
+```
+kb/00-overview.md    read this first
+kb/topics/           pages that cut across lessons; every claim is cited
+kb/lessons/          one notes file per lesson, NN-slug.md
+kb/recordings/       one notes file per recording, Rnn-slug.md
+kb/glossary.md       terms, and common mis-hearings
+kb/gaps.md           what could not be read or verified
+source/INDEX.md      every item with its original link, notes and raw folder (generated)
+source/raw/          local copies of the material (git-ignored)
+tools/               check_links.py, build_index.py, find.py
+```
+
+A claim can always be followed back: topic page → notes → original. When a note and the source disagree, the source wins.
+
+## Rules for editing
+
+- Paraphrase. Quote a few words only when the wording is the point, and then exactly.
+- Keep hedges and disagreements visible. Don't upgrade "probably" to fact; don't pick winners.
+- Date anything that goes stale.
+- Private people are never named. These may be: {{NAMES_OK}}.
+- No signed URLs, tokens, cookies or email addresses in any file.
+- `source/raw/` and `kb/_reports/` stay out of git.
+- If you change a page's facts, say so on its "Re-checked" line. Then run the link checker.
+
+## Commands
+
+```bash
+python3 tools/check_links.py              # add --skip-raw on a clone without source/raw/
+python3 tools/find.py "<term>" "<term>"
+python3 tools/build_index.py . --name "{{NAME}}" --url "{{URL}}" --owner "{{OWNER}}" --date "{{DATE}}"
+```
+
+To add material, use the `course-to-kb` skill.
